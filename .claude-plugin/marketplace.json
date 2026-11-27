@@ -4,8 +4,8 @@
     "name": "Kelvin Wilch"
   },
   "metadata": {
-    "description": "General-purpose Claude Code skills and agents for documenting projects, designing distinctive UI, and keeping docs and agent setups healthy.",
-    "version": "1.1.0"
+    "description": "General-purpose Claude Code skills and agents for documenting projects, designing distinctive UI, running a full frontend pipeline, and keeping docs and agent setups healthy.",
+    "version": "1.2.0"
   },
   "plugins": [
     {
@@ -62,6 +62,20 @@
         "agents",
         "context",
         "audit"
+      ]
+    },
+    {
+      "name": "frontend-pipeline",
+      "source": "./frontend-pipeline",
+      "description": "A pipeline-lead agent and four stage helpers that take a front end from brand to ship-ready, borrowing brandkit, image-to-code, Emil Kowalski's motion skills and web-design-guidelines under your own design system.",
+      "version": "1.0.0",
+      "category": "design",
+      "keywords": [
+        "frontend",
+        "pipeline",
+        "design-system",
+        "animation",
+        "accessibility"
       ]
     }
   ]

@@ -2,7 +2,7 @@
 
 Claude Code skills and agents for jobs that usually get rushed:
 **documenting a project properly**, **designing UI that doesn't look like a
-template**, and **keeping your docs and agent setup healthy** as they grow.
+template**, **front ends from brand to ship**, and **keeping your docs and agent setup healthy** as they grow.
 They're general-purpose: drop them into any project, web or mobile.
 
 | Plugin | What you get | Use it for |
@@ -10,6 +10,7 @@ They're general-purpose: drop them into any project, web or mobile.
 | [`project-documentation`](project-documentation/) | Skill: `project-documentation` | "Document this project", "write a README", "a Word doc about the app for my lecturer or client" |
 | [`ui-ux`](ui-ux/) | Skill: `ui-ux-design`. Agents: `ui-ux-designer`, `ui-ux-reviewer` | "Design the onboarding", "this looks generic", "pick our colours", "review this screen" |
 | [`wiki-health`](wiki-health/) | Skill: `wiki-health` | "Audit my vault", "which notes are too long?", "find broken links", "is my CLAUDE.md too big?" |
+| [`frontend-pipeline`](frontend-pipeline/) | Agent: `pipeline-lead`. Skills: four `pipeline-*` stages | "Run the full frontend pipeline", "brand to build", "redesign everything" |
 | [`inventory-auditor`](inventory-auditor/) | Skill: `inventory-auditor` | "Audit my skills", "which skills overlap?", "what am I never using?", "should I merge these two?" |
 
 ## Install
@@ -39,6 +40,10 @@ want:
 /plugin install inventory-auditor@kelvin-skills
 ```
 
+```text
+/plugin install frontend-pipeline@kelvin-skills
+```
+
 Plugin skills are namespaced, so they may appear as
 `project-documentation:project-documentation` and `ui-ux:ui-ux-design`.
 
@@ -63,8 +68,12 @@ cp -R skills4u/ui-ux/skills/ui-ux-design ~/.claude/skills/ && cp skills4u/ui-ux/
 cp -R skills4u/wiki-health/skills/wiki-health skills4u/inventory-auditor/skills/inventory-auditor ~/.claude/skills/
 ```
 
+```bash
+cp -R skills4u/frontend-pipeline/skills/* ~/.claude/skills/ && cp skills4u/frontend-pipeline/agents/*.md ~/.claude/agents/
+```
+
 The skills use the open `SKILL.md` format, so other tools that read Agent
-Skills can load them too. The two agents are Claude Code subagent files.
+Skills can load them too. The three agents are Claude Code subagent files.
 
 ### Codex
 
@@ -78,6 +87,7 @@ cp -R skills4u/project-documentation/skills/project-documentation ~/.agents/skil
 cp -R skills4u/ui-ux/skills/ui-ux-design ~/.agents/skills/
 cp -R skills4u/wiki-health/skills/wiki-health ~/.agents/skills/
 cp -R skills4u/inventory-auditor/skills/inventory-auditor ~/.agents/skills/
+cp -R skills4u/frontend-pipeline/skills/* ~/.agents/skills/
 ```
 
 `inventory-auditor` can inventory Codex skills, but its usage counts come from
@@ -93,12 +103,13 @@ gemini skills install https://github.com/Wilch-Kelvin/skills4u.git --path projec
 gemini skills install https://github.com/Wilch-Kelvin/skills4u.git --path ui-ux/skills/ui-ux-design --scope user
 gemini skills install https://github.com/Wilch-Kelvin/skills4u.git --path wiki-health/skills/wiki-health --scope user
 gemini skills install https://github.com/Wilch-Kelvin/skills4u.git --path inventory-auditor/skills/inventory-auditor --scope user
+for s in identity build motion review; do gemini skills install https://github.com/Wilch-Kelvin/skills4u.git --path frontend-pipeline/skills/pipeline-$s --scope user; done
 ```
 
 Gemini CLI can use `inventory-auditor` to inventory skills, but its usage
 counts come from Claude Code transcripts and do not measure Gemini usage. The
-`ui-ux-designer` and `ui-ux-reviewer` files are Claude Code agents; these
-commands install the `ui-ux-design` skill only.
+`ui-ux-designer`, `ui-ux-reviewer` and `pipeline-lead` files are Claude Code
+agents, so these commands install the skills only.
 
 ## What each one does
 
@@ -152,6 +163,14 @@ They work well as a loop: design, review, apply the top fixes, review again.
 
 Optional extras the agents use when present: the Figma MCP server, a browser
 tool for screenshots, and the iOS Simulator or Android emulator tools.
+
+### frontend-pipeline
+
+The `pipeline-lead` agent takes a front end from brand to ship-ready:
+identity (`brandkit` / `extract-design`), build (`image-to-code`), motion
+(`emil-design-eng` / `animate-expo`) and review (`web-design-guidelines`),
+stopping at each decision for you. Your `DESIGN.md`
+wins every conflict, and its **Pipeline slots** table swaps in your own skills. Details: [its README](frontend-pipeline/README.md).
 
 ### wiki-health
 
@@ -226,6 +245,9 @@ wiki-health/
 inventory-auditor/
   .claude-plugin/plugin.json
   skills/inventory-auditor/         SKILL.md, scripts/ (inventory + tests), references/, evals/
+frontend-pipeline/
+  .claude-plugin/plugin.json, README.md, agents/pipeline-lead.md
+  skills/pipeline-{identity,build,motion,review}/  SKILL.md, evals/ (identity: scripts/, assets/)
 ```
 
 Each skill has an `evals/evals.json` with example prompts and the expected
@@ -250,7 +272,8 @@ detail in `references/`; when you change a skill's behaviour, update its evals.
 Created by Kelvin Wilch. The design checklist draws on WCAG 2.2, Apple's Human
 Interface Guidelines and Material Design 3. Its priority-ranked structure and
 the `DESIGN.md` / `design-system/` pattern were inspired by the open-source
-UI UX Pro Max skill.
+UI UX Pro Max skill. Third-party skills that `frontend-pipeline` uses are
+credited in [its README](frontend-pipeline/README.md#credits).
 
 ## Licence
 
