@@ -1,0 +1,17 @@
+{
+  "skill_name": "pipeline-motion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "add micro-interactions to the web dashboard with emil-design-eng",
+      "expected_output": "Skips the greeting, asks whether each animation should exist and what it explains, uses DESIGN.md motion tokens or Emil's defaults (ease-out, press scale 0.95-0.98, no ease-in, no scale(0)), adds reduced-motion fades, and reports a single Before/After/Why table.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "make the Expo app's cards feel alive",
+      "expected_output": "Uses animate-expo with Reanimated on the UI thread rather than CSS, keeps animations interruptible, adds haptics only if DESIGN.md allows them, and includes a reduced-motion path.",
+      "files": []
+    }
+  ]
+}

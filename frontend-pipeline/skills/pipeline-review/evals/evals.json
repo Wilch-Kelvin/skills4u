@@ -1,0 +1,17 @@
+{
+  "skill_name": "pipeline-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "pre-ship review of the Next.js pages we just built",
+      "expected_output": "Runs web-design-guidelines on the changed UI files with file:line findings, then the DESIGN.md checklist, contrast and states checks; fixes findings, re-runs once, and returns GATE 4 only if leftovers remain.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "review the Expo screens with web-design-guidelines before we ship",
+      "expected_output": "Says web-design-guidelines doesn't apply to native UI and runs the native checklist (labels, font scaling, touch targets, safe areas, reduced motion, contrast) instead.",
+      "files": []
+    }
+  ]
+}

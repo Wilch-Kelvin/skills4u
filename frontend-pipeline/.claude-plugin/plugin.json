@@ -1,0 +1,19 @@
+{
+  "name": "frontend-pipeline",
+  "version": "1.0.0",
+  "description": "A pipeline-lead agent and four stage helpers that take a front end from brand to ship-ready: identity (brandkit or extract-design), build from visual references (image-to-code), motion (emil-design-eng or animate-expo) and a pre-ship review (web-design-guidelines), with your own design system and skills winning every conflict.",
+  "author": {
+    "name": "Kelvin Wilch"
+  },
+  "license": "MIT",
+  "keywords": [
+    "frontend",
+    "pipeline",
+    "design-system",
+    "animation",
+    "accessibility",
+    "orchestrator"
+  ],
+  "repository": "https://github.com/Wilch-Kelvin/skills4u",
+  "homepage": "https://github.com/Wilch-Kelvin/skills4u/tree/main/frontend-pipeline"
+}

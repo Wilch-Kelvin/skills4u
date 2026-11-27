@@ -1,0 +1,23 @@
+{
+  "skill_name": "pipeline-identity",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "new brand for a rent-splitting app for flatmates, no design system yet, run brandkit then give me tokens",
+      "expected_output": "Uses brandkit for strategy and says honestly whether a board image was generated or written as a brief; proposes three directions with full light and dark token sets; runs scripts/contrast.py on every text pair; returns GATE 1 and writes DESIGN.md from the template only after the pick.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "pull the colours from stripe.com and use them as our brand",
+      "expected_output": "Explains that another company's brand colours shouldn't be copied; uses the site only as mood input (rhythm, type character); proposes original directions and checks contrast.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "our DESIGN.md Pipeline slots table names 'acme-brand' for Identity; set up the brand",
+      "expected_output": "Defers to the named acme-brand skill instead of running brandkit, and says so.",
+      "files": []
+    }
+  ]
+}
