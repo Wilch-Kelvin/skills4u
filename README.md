@@ -90,6 +90,10 @@ cp -R skills4u/inventory-auditor/skills/inventory-auditor ~/.agents/skills/
 cp -R skills4u/frontend-pipeline/skills/* ~/.agents/skills/
 ```
 
+Each skill folder includes `agents/openai.yaml`, so Codex shows it with a
+display name, a short description and a starter prompt (`$skill-name`).
+Claude Code and Gemini CLI ignore that file, so one `SKILL.md` serves all three.
+
 `inventory-auditor` can inventory Codex skills, but its usage counts come from
 Claude Code transcripts and do not measure Codex usage.
 
@@ -234,7 +238,7 @@ without them it says usage is unknown rather than zero.
 .claude-plugin/marketplace.json     lists every plugin
 project-documentation/
   .claude-plugin/plugin.json
-  skills/project-documentation/     SKILL.md, references/, evals/
+  skills/project-documentation/     SKILL.md, agents/openai.yaml, references/, evals/
 ui-ux/
   .claude-plugin/plugin.json
   skills/ui-ux-design/              SKILL.md, references/, scripts/, assets/, evals/
@@ -250,8 +254,9 @@ frontend-pipeline/
   skills/pipeline-{identity,build,motion,review}/  SKILL.md, evals/ (identity: scripts/, assets/)
 ```
 
-Each skill has an `evals/evals.json` with example prompts and the expected
-behaviour, so you can test it after changing it. The two audit scripts are
+Every skill also has `agents/openai.yaml`, its Codex app metadata. Each skill
+has an `evals/evals.json` with example prompts and the expected behaviour, so
+you can test it after changing it. The two audit scripts are
 standard-library Python 3.9+ with unit tests:
 
 ```bash
