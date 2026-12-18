@@ -15,6 +15,44 @@ They're general-purpose: drop them into any project, web or mobile.
 
 ## Install
 
+### Everything at once, or just what you need
+
+**Ask your agent.** Paste this into Claude Code, Codex or Gemini CLI. It lists
+what's available, asks what you want, shows the plan and installs it:
+
+```text
+Install skills from https://github.com/Wilch-Kelvin/skills4u for me.
+1. Run: curl -fsSL https://raw.githubusercontent.com/Wilch-Kelvin/skills4u/main/install.py | python3 - --list
+2. Show me the list. Ask whether I want all of it or only some (plugin or skill
+   names), and whether it's for every project (--scope user) or only this one
+   (--scope project).
+3. Run the same command without --list, adding my names (none means all),
+   --agent set to the tool you are (claude, codex or gemini), and my --scope.
+   Run it with --dry-run first, show me the plan, then run it for real.
+4. Tell me what was installed or skipped, and to start a new session.
+```
+
+**Or run the installer yourself** (Python 3.9+, nothing else to install):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Wilch-Kelvin/skills4u/main/install.py | python3 -                    # everything, Claude Code
+curl -fsSL https://raw.githubusercontent.com/Wilch-Kelvin/skills4u/main/install.py | python3 - --agent codex      # everything, Codex
+curl -fsSL https://raw.githubusercontent.com/Wilch-Kelvin/skills4u/main/install.py | python3 - ui-ux wiki-health  # only these
+```
+
+From a clone it's `python3 install.py`, with the same options. Names can be
+plugins (`ui-ux` also brings its agents) or single skills (`pipeline-motion`).
+Repeat `--agent` to install for several tools, add `--scope project` for the
+current folder only, `--dry-run` to preview and `--list` to see every name.
+Folders that already exist are skipped unless you pass `--force`.
+
+**Or every plugin through Claude Code's CLI:**
+
+```bash
+claude plugin marketplace add Wilch-Kelvin/skills4u
+for p in project-documentation ui-ux wiki-health inventory-auditor frontend-pipeline; do claude plugin install "$p@kelvin-skills"; done
+```
+
 ### As a Claude Code plugin (recommended)
 
 In Claude Code, add this repo as a plugin marketplace, then install what you
@@ -236,6 +274,7 @@ without them it says usage is unknown rather than zero.
 
 ```text
 .claude-plugin/marketplace.json     lists every plugin
+install.py                          installs all or some skills (tests in tests/)
 project-documentation/
   .claude-plugin/plugin.json
   skills/project-documentation/     SKILL.md, agents/openai.yaml, references/, evals/
@@ -265,6 +304,12 @@ python3 -m unittest discover -s wiki-health/skills/wiki-health/scripts
 
 ```bash
 python3 -m unittest discover -s inventory-auditor/skills/inventory-auditor/scripts
+```
+
+The installer has its own tests:
+
+```bash
+python3 -m unittest discover -s tests
 ```
 
 ## Contributing
