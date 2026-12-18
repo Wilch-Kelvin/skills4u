@@ -1,0 +1,6 @@
+interface:
+  display_name: "Pipeline Identity"
+  short_description: "Turn a brand board into contrast-checked design tokens"
+  default_prompt: "Use $pipeline-identity to turn this brand into checked design tokens in DESIGN.md."
+policy:
+  allow_implicit_invocation: true

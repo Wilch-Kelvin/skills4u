@@ -1,0 +1,6 @@
+interface:
+  display_name: "Pipeline Motion"
+  short_description: "Add purposeful motion within the project's DESIGN.md rules"
+  default_prompt: "Use $pipeline-motion to add micro-interactions that explain change on these screens."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Inventory Auditor"
+  short_description: "Audit skill and agent load cost, use and overlap"
+  default_prompt: "Use $inventory-auditor to audit my skills and agents and propose what to keep, refactor, merge, defer or retire."
+policy:
+  allow_implicit_invocation: true
