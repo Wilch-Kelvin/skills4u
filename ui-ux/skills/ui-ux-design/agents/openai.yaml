@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI/UX Design"
+  short_description: "Design distinctive UI on the project's own design system"
+  default_prompt: "Use $ui-ux-design to design this screen on our design system, in light and dark."
+policy:
+  allow_implicit_invocation: true

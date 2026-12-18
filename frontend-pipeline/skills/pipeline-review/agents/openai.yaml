@@ -1,0 +1,6 @@
+interface:
+  display_name: "Pipeline Review"
+  short_description: "Pre-ship UX and accessibility review that fixes and rechecks"
+  default_prompt: "Use $pipeline-review to review this UI before shipping and fix what it finds."
+policy:
+  allow_implicit_invocation: true

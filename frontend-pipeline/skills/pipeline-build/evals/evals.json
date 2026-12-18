@@ -1,0 +1,17 @@
+{
+  "skill_name": "pipeline-build",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "build the landing page from this Figma frame using image-to-code; DESIGN.md exists",
+      "expected_output": "Uses the Figma frame as the reference, applies image-to-code's extraction rules, snaps every value to DESIGN.md tokens (no raw hex), builds mobile first at 360 px with loading, empty, error and success states, and returns GATE 2 with screenshots or says screenshots weren't possible.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "there's no image generator here; build the pricing page image-first",
+      "expected_output": "Doesn't claim to generate images; falls back to the brandkit board, user mockups or a written hierarchy outline, and says which reference it used.",
+      "files": []
+    }
+  ]
+}

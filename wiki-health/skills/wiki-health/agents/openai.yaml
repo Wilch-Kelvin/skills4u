@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wiki Health"
+  short_description: "Audit docs for oversized notes, orphans and broken links"
+  default_prompt: "Use $wiki-health to audit this wiki or docs folder and propose a numbered fix plan."
+policy:
+  allow_implicit_invocation: true

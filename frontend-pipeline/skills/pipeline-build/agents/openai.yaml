@@ -1,0 +1,6 @@
+interface:
+  display_name: "Pipeline Build"
+  short_description: "Build screens from visual references with DESIGN.md tokens"
+  default_prompt: "Use $pipeline-build to build this screen from the mockup using our DESIGN.md tokens."
+policy:
+  allow_implicit_invocation: true
